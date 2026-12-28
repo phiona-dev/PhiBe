@@ -10,7 +10,7 @@ The application is currently under development. The initial interface and screen
 
 **Figma Design:** [View PhiBe Design](https://www.figma.com/design/487vvE3ivr1nA0gtKVqll0/PhiBe---Meal-Planner-App?node-id=58-514&t=rkTKb4j3pOCzVbSH-1)
 
-![PhiBe Design Preview](docs/design/PhiBe_Figma_Design.png)
+![PhiBe Design Preview](/public/docs/design/PhiBe_Figma_Design.png)
 
 ## Planned Features
 
