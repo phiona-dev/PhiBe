@@ -6,7 +6,7 @@ const BottomNavigation = () => {
     const navigationItems = [
         {
             name: 'Home',
-            path: '/',
+            path: '/home',
             icon: House
         },
          {
