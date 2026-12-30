@@ -1,9 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import BottomNavigation from './components/BottomNavigation'
+import Welcome from './pages/Welcome'
+import Home from './pages/Home'
 
-const Welcome = () => {
-  return <h1>Welcome to PhiBe</h1>
-}
 
 const AppPage = ({ title }) => {
   return (
@@ -22,7 +21,7 @@ const App = () => {
     <Routes>
       <Route path='/' element={<Welcome/>} />
 
-      <Route path='/home' element={<AppPage title='Home' />} />
+      <Route path='/home' element={<Home/>} />
       <Route path='/budget' element={<AppPage title='Your Budget' />} />
       <Route path='/cravings' element={<AppPage title='Cravings' />} />
       <Route path='/suggestions' element={<AppPage title='Meal Suggestions' />} />
