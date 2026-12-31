@@ -3,6 +3,7 @@ import BottomNavigation from './components/BottomNavigation'
 import Welcome from './pages/Welcome'
 import Home from './pages/Home'
 import Budget from './pages/Budget'
+import Cravings from './pages/Cravings'
 
 
 const AppPage = ({ title }) => {
@@ -24,7 +25,7 @@ const App = () => {
 
       <Route path='/home' element={<Home/>} />
       <Route path='/budget' element={<Budget />} />
-      <Route path='/cravings' element={<AppPage title='Cravings' />} />
+      <Route path='/cravings' element={<Cravings />} />
       <Route path='/suggestions' element={<AppPage title='Meal Suggestions' />} />
       <Route path='/recipe/:id' element={<AppPage title='Recipe Details' />} />
       <Route path='/meal-plan' element={<AppPage title='Weekly Meal Plan' />} />
