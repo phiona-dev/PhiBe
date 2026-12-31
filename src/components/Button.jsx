@@ -1,9 +1,9 @@
 const Button = ({
     children,
-    variant,
+    variant='primary',
     type='button',
     onClick,
-    disabled='false',
+    disabled=false,
     className='',
 }) => {
     const baseStyles = 'inline-flex items-center justify-center rounded-full px-6 py-3 font-body text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50'
