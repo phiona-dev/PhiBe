@@ -1,8 +1,16 @@
 import { ArrowRight } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 import BottomNavigation from "../components/BottomNavigation"
 import PageContainer from "../components/PageContainer"
 
 const Home = () => {
+
+    const navigate = useNavigate()
+
+    const hour = new Date().getHours()
+
+    const greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening'
+
   return (
     <main className='min-h-dvh bg-white pb-28'>
         <PageContainer >
@@ -10,15 +18,22 @@ const Home = () => {
             {/*greeting section */}
             <section className='flex items-center justify-between pt-[50px] lg:pt-16'>
                 <div>
-                    <h1 className='font-heading text-3xl text-brown lg:text-4xl'>Good Morning</h1>
+                    <h1 className='font-heading text-3xl text-brown lg:text-4xl'>{greeting}</h1>
                     <p className='mt-1 font-body text-base text-brown lg:text-lg'>Phiona!</p>
                 </div>
 
-                <img
-                src='/images/profile-icon.jpg'  
-                alt='profile'
-                className='h-11 w-11 rounded-3xl object-cover lg:h-14 lg:w-14'
-                />
+                <button
+                    type='button'
+                    onClick={() => navigate('/profile')}
+                    aria-label='Open profile'
+                    className='rounded-3xl transition-transform hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
+                >
+                    <img
+                    src='/images/profile-icon.jpg'  
+                    alt='profile'
+                    className='h-11 w-11 rounded-3xl object-cover lg:h-14 lg:w-14'
+                    />
+                </button>
             </section>
 
             {/*introduction */}
@@ -37,7 +52,11 @@ const Home = () => {
                         className='absolute bottom-3 right-3 h-16 w-24 object-contain lg:bottom-5 lg:right-6 lg:h-24 lg:w-36'
                     />
 
-                    <button type='button' className='absolute bottom-[10px] left-[18px] inline-flex items-center gap-3 rounded-full bg-beige px-4 py-2 font-body text-sm font-medium text-brown transition-colors hover:bg-white lg:px-6 lg:py-3.5 lg:text-base'>
+                    <button
+                        type='button' 
+                        onClick={() => navigate('/budget')}
+                        className='absolute bottom-[10px] left-[18px] inline-flex items-center gap-3 rounded-full bg-beige px-4 py-2 font-body text-sm font-medium text-brown transition-colors hover:bg-white lg:px-6 lg:py-3.5 lg:text-base'
+                    >
                         <span>Set Budget</span>
                         <ArrowRight size={16}/>
                     </button>
@@ -51,31 +70,36 @@ const Home = () => {
                 <div className='mt-3 grid grid-cols-3 gap-2.5 lg:mt-5 lg:gap-5'>
                     <button
                         type='button'
-                        className='overflow-hidden rounded-2xl border border-beige bg-white text-left lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
+                        onClick={() => navigate('/cravings')}
+                        className='overflow-hidden rounded-2xl cursor-pointer border border-beige bg-white text-left lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
                     >
                         <img
                             src='/images/fork&spoon.png'
                             alt=''
                             className='aspect-[110/98] w-full object-cover lg:aspect-[4/3]'
                         />
-                        <span className='block min-h-12 px-3 py-2 font-body text-xs text-brown lg:min-h-16 lg:px-4 lg:py-3 lg:text-sm'>I'm craving something</span>
+                        <span className='block min-h-12 px-3 py-2 font-body text-xs text-brown lg:min-h-16 lg:px-4 lg:py-3 lg:text-sm'>
+                            I'm craving something
+                        </span>
                     </button>
 
                     <button
                         type='button'
-                        className='overflow-hidden rounded-2xl border border-beige bg-white text-left  lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
+                        onClick={() => navigate('/suggestions')}
+                        className='overflow-hidden cursor-pointer rounded-2xl border border-beige bg-white text-left  lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
                     >
                         <img
                             src='/images/basket.png'
                             alt=''
                             className='aspect-[110/98] w-full object-cover lg:aspect-[4/3]'
                         />
-                        <span className='block min-h-12 px-3 py-2 font-body text-xs text-brown lg:min-h-16 lg:px-4 lg:py-3 lg:text-sm'>Use what I have</span>
+                        <span className='block min-h-12 px-3 py-2 font-body text-xs text-brown lg:min-h-16 lg:px-4 lg:py-3 lg:text-sm'>See suggestions</span>
                     </button>
 
                     <button
                         type='button'
-                        className='overflow-hidden rounded-2xl border border-beige bg-white text-left  lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
+                        onClick={() => navigate('/goals')}
+                        className='overflow-hidden cursor-pointer rounded-2xl border border-beige bg-white text-left  lg:rounded-3xl transition-colors hover:border-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive'
                     >
                         <img
                             src='/images/target.png'
@@ -93,12 +117,17 @@ const Home = () => {
                     <h2 className='font-heading text-lg text-brown lg:text-xl'>Popular Meals</h2>
                     <button
                         type='button'
+                        onClick={() => navigate('/suggestions')}
                         className='font-body text-xs font-medium text-olive hover:text-brown lg:text-sm'
                     >
                         See All
                     </button>
                 </div>
-                <article className='flex h-28 overflow-hidden rounded-2xl bg-beige lg:h-36 lg:rounded-3xl'>
+                <button
+                    type='button'
+                    onClick={() => navigate('/recipe/biryani-chicken')}
+                    className='flex h-28 w-full overflow-hidden rounded-2xl bg-beige text-left transition-shadow hover:shadow-md cursor-pointer lg:h-36 lg:rounded-3xl'
+                >
                     <img
                         src='/images/Biryani&chicken.jpg'
                         alt='Biryani and chicken'
@@ -109,7 +138,7 @@ const Home = () => {
                         <p className='font-body text-xs text-olive lg:text-sm'>Budget: ksh 250</p>
                         <p className='font-body text-xs text-olive lg:text-sm'>Cooking time: 1 hour</p>
                     </div>
-                </article>
+                </button>
             </section>        
 
         </PageContainer>
