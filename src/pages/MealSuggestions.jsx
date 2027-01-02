@@ -5,49 +5,8 @@ import Header from '../components/Header'
 import { Heart, Search, SlidersHorizontal } from "lucide-react"
 import SavedMealsContext from "../context/SavedMealsContext"
 import { useContext } from "react"
-
-const meals = [
-    {
-        id: 1,
-        name: 'Beef Pilau',
-        cookingTime: '1 hour',
-        cookingTimeMinutes: 60,
-        price: 350,
-        category: 'Lunch',
-        image: '/images/pilau.png',
-        tags: ['High Protein', 'Filling']
-    },
-    {
-        id: 2,
-        name: 'Biryani and Chicken',
-        cookingTime: '1 hour',
-        cookingTimeMinutes: 60,
-        price: 450,
-        category: 'Dinner',
-        image: '/images/Biryani&chicken.jpg',
-        tags: ['High Protein', 'Filling']
-    },
-    {
-        id: 3,
-        name: 'Chapo Beans',
-        cookingTime: '10 mins',
-        cookingTimeMinutes: 10,
-        price: 150,
-        category: 'Dinner',
-        image: '/images/chapo-beans.png',
-        tags: ['High Protein', 'Quick']
-    },
-    {
-        id: 4,
-        name: 'Cake',
-        cookingTime: '0 min',
-        cookingTimeMinutes: 0,
-        price: 200,
-        category: 'Dessert',
-        image: '/images/cake.jpg',
-        tags: ['Sugar', 'Dessert']
-    }
-]
+import meals from '../data/meals'
+import { useNavigate } from 'react-router-dom'
 
 const quickFilters = ['All', 'Quick Meals', 'High Protein', 'Filling', 'Desserts']
     
@@ -68,7 +27,7 @@ const filterGroups = [
 
 
 const MealSuggestions = () => {
-    
+    const navigate = useNavigate()
     const [showFilters, setShowFilters] = useState(false)
     const [selectedFilters, setSelectedFilters] = useState([])
     const [appliedFilters, setAppliedFilters] = useState([])
@@ -303,6 +262,7 @@ const MealSuggestions = () => {
             </section>
         </PageContainer>
 
+        <button type='button' onClick={() => navigate('/saved')}>Saved Meals</button>
         <BottomNavigation/>
     </main>
   )
