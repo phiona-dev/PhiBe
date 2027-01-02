@@ -140,7 +140,6 @@ const Home = () => {
                     </div>
                 </button>
             </section>        
-
         </PageContainer>
         <BottomNavigation/>
     </main>

@@ -1,15 +1,19 @@
-import { useNavigate } from "react-router-dom"
 import { useState } from 'react'
 import PageContainer from "../components/PageContainer"
 import BottomNavigation from "../components/BottomNavigation"
 import Header from '../components/Header'
 import { Heart, Search, SlidersHorizontal } from "lucide-react"
+import SavedMealsContext from "../context/SavedMealsContext"
+import { useContext } from "react"
 
 const meals = [
     {
         id: 1,
         name: 'Beef Pilau',
         cookingTime: '1 hour',
+        cookingTimeMinutes: 60,
+        price: 350,
+        category: 'Lunch',
         image: '/images/pilau.png',
         tags: ['High Protein', 'Filling']
     },
@@ -17,6 +21,9 @@ const meals = [
         id: 2,
         name: 'Biryani and Chicken',
         cookingTime: '1 hour',
+        cookingTimeMinutes: 60,
+        price: 450,
+        category: 'Dinner',
         image: '/images/Biryani&chicken.jpg',
         tags: ['High Protein', 'Filling']
     },
@@ -24,6 +31,9 @@ const meals = [
         id: 3,
         name: 'Chapo Beans',
         cookingTime: '10 mins',
+        cookingTimeMinutes: 10,
+        price: 150,
+        category: 'Dinner',
         image: '/images/chapo-beans.png',
         tags: ['High Protein', 'Quick']
     },
@@ -31,6 +41,9 @@ const meals = [
         id: 4,
         name: 'Cake',
         cookingTime: '0 min',
+        cookingTimeMinutes: 0,
+        price: 200,
+        category: 'Dessert',
         image: '/images/cake.jpg',
         tags: ['Sugar', 'Dessert']
     }
@@ -55,10 +68,16 @@ const filterGroups = [
 
 
 const MealSuggestions = () => {
-    const navigate = useNavigate()
+    
     const [showFilters, setShowFilters] = useState(false)
     const [selectedFilters, setSelectedFilters] = useState([])
     const [appliedFilters, setAppliedFilters] = useState([])
+    const [searchQuery, setSearchQuery] = useState('')
+    const [selectedQuickFilter, setSelectedQuickFilter] = useState('All')
+    const [maxBudget, setMaxBudget] = useState('')
+    const [appliedMaxBudget, setAppliedMaxBudget] = useState('')
+    const { savedMeals, toggleSavedMeal } = useContext(SavedMealsContext)
+    
 
     const handleFilterSelection = (option) => {
         setSelectedFilters((prev) => prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option])
@@ -67,12 +86,66 @@ const MealSuggestions = () => {
     const handleClearFilters = () => {
         setSelectedFilters([])
         setAppliedFilters([])
+        setMaxBudget('')
+        setAppliedMaxBudget('')
     }
 
     const handleAppliedFilters = () => {
         setAppliedFilters(selectedFilters)
+        setAppliedMaxBudget(maxBudget)
         setShowFilters(false)
+        setSearchQuery('')
     }
+
+    
+
+    const filterMeals = meals.filter((meal) => {
+        const matchesSearch = meal.name.toLowerCase().includes(searchQuery.toLowerCase())
+
+        const matchesQuickFilter = 
+        selectedQuickFilter === 'All' ||
+        (selectedQuickFilter === 'Quick Meals' && parseInt(meal.cookingTime) <= 30) ||
+        (selectedQuickFilter === 'High Protein' && meal.tags.includes('High Protein')) ||
+        (selectedQuickFilter === 'Filling' && meal.tags.includes('Filling')) ||
+        (selectedQuickFilter === 'Desserts' && meal.tags.includes('Dessert'))
+
+        const matchesBudget = maxBudget === '' || meal.price <= Number(appliedMaxBudget)
+
+
+
+        const matchesAppliedFilters = filterGroups.every((group) => {
+            const selectedOptions = appliedFilters.filter((option) => group.options.includes(option))
+
+            if (selectedOptions.length === 0) {
+                return true
+            }
+
+            return selectedOptions.some((option) => {
+                if (group.title === 'Cooking Time') {
+                    const timeLimits = {
+                        'Under 15 mins': 15,
+                        'Under 30 mins': 30,
+                        'Under 1 hour': 60,
+                        
+                    }
+                    return meal.cookingTimeMinutes < timeLimits[option]
+                }
+
+                if (group.title === 'Meal Category') {
+                    return meal.category === option
+                }
+
+                if (group.title === 'Dietary Preference') {
+                    return meal.tags.includes(option)
+                }
+
+                return true
+            })
+        })
+
+        return matchesSearch && matchesQuickFilter && matchesAppliedFilters && matchesBudget
+    }
+    )
 
   return (
     <main className='min-h-dvh pb-28'>
@@ -89,6 +162,8 @@ const MealSuggestions = () => {
                 <input
                     type='text'
                     placeholder='Search meals'
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
                     className='w-full bg-transparent text-sm outline-none placeholder:text-brown/50'
                 />
             </div>
@@ -99,8 +174,10 @@ const MealSuggestions = () => {
                     <button
                         key={filter}
                         type='button'
-                        className={`shrink-0 rounded-full border border-beige px-4 py-2 text-xs font-medium transition-colors ${
-                            filter === 'All' ? 'bg-olive text-white' : 'bg-white text-brown hover:bg-beige'
+                        onClick={() => setSelectedQuickFilter(filter)}
+                        aria-pressed={selectedQuickFilter === filter}
+                        className={`shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+                            selectedQuickFilter === filter ? ' border-olive bg-olive text-white' : ' border-beige bg-white text-brown hover:bg-beige'
                         }`}
                     >
                         {filter}
@@ -148,6 +225,9 @@ const MealSuggestions = () => {
                         <h3 className='mb-3 text-base font-heading'>Maximum Budget</h3>
                         <input
                             type='number'
+                            min='1'
+                            value={maxBudget}
+                            onChange={(event) => setMaxBudget(event.target.value)}
                             placeholder='Enter maximum price'
                             className='w-full rounded-lg border border-beige px-4 py-3 text-sm outline-none placeholder:text-brown/50 focus:border-olive'
                         />
@@ -176,7 +256,12 @@ const MealSuggestions = () => {
 
             {/*meal suggestions */}
             <section className='mt-6 flex flex-col gap-4'>
-                {meals.map((meal) => (
+                {filterMeals.length === 0 && (
+                    <p className='py-8 text-center text-sm text-brown/60'>
+                        No meals found. Try another search
+                    </p>
+                )}
+                {filterMeals.map((meal) => (
                     <article
                         key={meal.id}
                         className='flex items-center gap-3 rounded-2xl border border-beige p-3'
@@ -200,10 +285,18 @@ const MealSuggestions = () => {
 
                         <button
                             type='button'
-                            aria-label={`Save ${meal.name}`}
+                            onClick={() => toggleSavedMeal(meal.id)}
+                            aria-label={
+                                savedMeals.includes(meal.id) ? `Remove ${meal.name} from saved meals` : `Save ${meal.name}`}
                             className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-olive transition-colors hover:bg-beige'
                         >
-                            <Heart size={20}/>
+                            <Heart
+                                size={20}
+                                fill={savedMeals.includes(meal.id) ? 'currentColor': 'none'}
+                                className={
+                                    savedMeals.includes(meal.id) ? 'text-olive' : 'text-brown'
+                                }
+                            />
                         </button>
                     </article>
                 ))}
