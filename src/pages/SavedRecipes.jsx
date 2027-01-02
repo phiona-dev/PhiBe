@@ -27,7 +27,7 @@ const SavedRecipes = () => {
             </p>
 
             {/*recipe cards */}
-            <section className='mt-8 grid grid-cols-2 gap-4'>
+            <section className='mt-8 grid grid-cols-3 gap-4'>
                 {savedRecipeDetails.length === 0 ? (
                     <div className='col-span-2 flex flex-col items-center py-12 text-center'>
                         <Heart size={32} className='mb-4 text-sage'/>
@@ -46,7 +46,7 @@ const SavedRecipes = () => {
                         <img
                             src={meal.image}
                             alt={meal.name}
-                            className='h-36 w-full object-cover'
+                            className='h-40 w-full object-cover'
                         />
 
                         <button
