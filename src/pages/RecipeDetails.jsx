@@ -37,7 +37,7 @@ const RecipeDetails = () => {
                 />
                 <button
                     type='button'
-                    onClick={() => navigate('/suggestions')}
+                    onClick={() => navigate(-1)}
                     aria-label='Go Back'
                     className='absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-orange-50'
                 >

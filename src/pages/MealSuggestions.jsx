@@ -228,11 +228,12 @@ const MealSuggestions = () => {
                         <img
                             src={meal.image}
                             alt={meal.name}
-                            className='h-24 w-24 shrink-0 rounded-xl object-cover'
+                            onClick={() => navigate(`/recipe/${meal.id}`)}
+                            className='h-24 w-24 shrink-0 rounded-xl object-cover cursor-pointer'
                         />
 
                         <div className='min-w-0 flex-1'>
-                            <h2 className='font-heading text-lg'>{meal.name}</h2>
+                            <h2 onCanPlay={() => navigate(`recipe/${meal.id}`)} className=' cursor-pointer font-heading text-lg'>{meal.name}</h2>
                             <p className='mt-1 text-xs text-brown/70'>Cook time: {meal.cookingTime}</p>
 
                             <div className='mt-3 flex flex-wrap gap-2'>

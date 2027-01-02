@@ -52,7 +52,7 @@ const SavedRecipes = () => {
                         <button
                             type='button'
                             onClick={() => toggleSavedMeal(meal.id)}
-                            aria-label={`Renove ${meal.name} from saved meals`}
+                            aria-label={`Remove ${meal.name} from saved meals`}
                             className='flex h-9 w-9 items-center justify-center rounded-full text-olive transition-colors hover:bg-beige'
                         >
                             <Heart
@@ -62,7 +62,7 @@ const SavedRecipes = () => {
                         </button>
 
                         <div className='px-3 py-3'>
-                            <h2 className='font-heading text-lg'>
+                            <h2 onClick={() => navigate(`/recipe/${meal.id}`)}  className=' cursor-pointer font-heading text-lg'>
                                 {meal.name}
                             </h2>
                         </div>
